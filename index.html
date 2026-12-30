@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>أكاديمية بابا أمين العالي | حي الربوة - صفوى</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy: #0f2c59;
+      --teal: #168a7c;
+      --teal-soft: #d9f3ef;
+      --gold: #e09f3e;
+      --bg: #f8fbfb;
+      --card: #ffffff;
+      --text: #1c2938;
+      --muted: #5a6b7c;
+      --border: #e2ecef;
+      --shadow: 0 12px 30px rgba(15, 44, 89, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Tajawal', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-wrap {
+      max-width: 1180px;
+      margin: auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--navy);
+      font-weight: 800;
+    }
+    .brand img {
+      width: 52px;
+      height: 52px;
+      object-fit: cover;
+      border-radius: 14px;
+      border: 2px solid var(--teal-soft);
+    }
+    .brand small { display: block; color: var(--teal); font-weight: 700; font-size: 0.78rem; }
+
+    nav { display: flex; gap: 18px; flex-wrap: wrap; }
+    nav a {
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 700;
+      font-size: 0.95rem;
+      transition: color 0.2s;
+    }
+    nav a:hover { color: var(--teal); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 12px;
+      border: none;
+      cursor: pointer;
+      font-family: inherit;
+      font-weight: 800;
+      text-decoration: none;
+      transition: transform 0.15s, opacity 0.2s;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary { background: var(--teal); color: #fff; }
+    .btn-gold { background: var(--gold); color: #fff; }
+    .btn-outline { background: transparent; color: var(--navy); border: 2px solid var(--navy); }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, var(--navy) 0%, #164b6e 60%, var(--teal) 100%);
+      color: #fff;
+      padding: 72px 20px;
+    }
+    .hero-grid {
+      max-width: 1180px;
+      margin: auto;
+      display: grid;
+      grid-template-columns: 1.3fr 0.7fr;
+      gap: 36px;
+      align-items: center;
+    }
+    .badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.15);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+    .hero h1 { font-size: clamp(2rem, 4vw, 3rem); line-height: 1.25; margin-bottom: 16px; }
+    .hero p { font-size: 1.12rem; color: #e8f5f3; margin-bottom: 26px; }
+    .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+    .hero-card {
+      background: #d5f3ef;
+      color: var(--navy);
+      padding: 22px;
+      border-radius: 24px;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+    .hero-card img { width: 100%; max-width: 280px; border-radius: 18px; }
+
+    /* Sections */
+    section { max-width: 1180px; margin: auto; padding: 64px 20px; }
+    .sec-head { text-align: center; max-width: 680px; margin: 0 auto 38px; }
+    .sec-head h2 { font-size: 2rem; color: var(--navy); margin-bottom: 8px; }
+    .sec-head p { color: var(--muted); }
+
+    /* Tabs */
+    .tabs { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin-bottom: 24px; }
+    .tab-btn {
+      padding: 10px 20px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #fff;
+      font-family: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .tab-btn.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+    .card h3 { color: var(--navy); margin-bottom: 10px; font-size: 1.2rem; }
+    .card ul { padding-right: 18px; color: var(--muted); }
+
+    /* Interactive Lab */
+    .lab-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px; }
+    .word-box {
+      font-size: 2.3rem;
+      font-weight: 900;
+      color: var(--teal);
+      background: var(--teal-soft);
+      border-radius: 16px;
+      padding: 18px;
+      text-align: center;
+      margin: 14px 0;
+    }
+    .choices { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
+    .choice {
+      flex: 1;
+      min-width: 90px;
+      padding: 10px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: #fff;
+      font-family: inherit;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .feedback { margin-top: 12px; font-weight: 700; min-height: 26px; }
+
+    /* Stats & Pricing */
+    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-bottom: 28px; }
+    .stat { background: var(--navy); color: #fff; border-radius: 18px; padding: 22px; text-align: center; }
+    .stat strong { display: block; font-size: 2rem; color: var(--gold); }
+
+    .price-featured { border: 2px solid var(--teal); position: relative; }
+    .price-tag { font-size: 1.9rem; font-weight: 900; color: var(--teal); margin: 10px 0; }
+    .pill {
+      display: inline-block;
+      background: #fff3dc;
+      color: #9a5b00;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    /* Form */
+    form {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 28px;
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 16px;
+    }
+    input, select {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      font-family: inherit;
+      font-size: 1rem;
+    }
+    .form-full { grid-column: 1 / -1; }
+
+    footer {
+      background: var(--navy);
+      color: #dce9f2;
+      padding: 36px 20px;
+      text-align: center;
+    }
+    footer img { width: 64px; height: 64px; border-radius: 16px; margin-bottom: 10px; }
+
+    @media (max-width: 860px) {
+      .hero-grid { grid-template-columns: 1fr; }
+      nav { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="nav-wrap">
+    <a class="brand" href="#">
+      <!-- استبدل LOGO_SRC بمسار الشعار عند رفعه كمستودع -->
+      <img src="9776.png" alt="شعار أكاديمية بابا أمين العالي" />
+      <div>
+        أكاديمية بابا أمين العالي
+        <small>حي الربوة • صفوى</small>
+      </div>
+    </a>
+    <nav>
+      <a href="#programs">المناهج</a>
+      <a href="#lab">التدريبات</a>
+      <a href="#activities">الأنشطة</a>
+      <a href="#achievements">الإنجازات</a>
+      <a href="#team">الفريق</a>
+      <a href="#pricing">الرسوم</a>
+    </nav>
+    <a class="btn btn-primary" href="#register">سجّل الآن</a>
+  </div>
+</header>
+
+<section class="hero" style="max-width:none;">
+  <div class="hero-grid">
+    <div>
+      <span class="badge">خبرة تربوية تتجاوز 30 عامًا</span>
+      <h1>أكاديمية بابا أمين العالي.. نصنع جيلًا واثقًا ومبدعًا</h1>
+      <p>برامج متكاملة لرياض الأطفال، التأسيس والمتابعة اليومية للصفين الأول والثاني الابتدائي، والورش التفاعلية المدعومة بالتطبيقات التعليمية الذكية.</p>
+      <div class="hero-actions">
+        <a class="btn btn-gold" href="#register">سجّل طفلك عبر واتساب</a>
+        <a class="btn btn-outline" style="color:#fff;border-color:#fff;" href="#programs">استكشف المناهج</a>
+      </div>
+    </div>
+    <div class="hero-card">
+      <img src="9776.png" alt="شعار أكاديمية بابا أمين العالي" />
+      <p style="margin-top:10px;font-weight:800;">BABA AMEEN ALAALY ACADEMY</p>
+    </div>
+  </div>
+</section>
+
+<section id="programs">
+  <div class="sec-head">
+    <h2>المناهج والبرامج التعليمية</h2>
+    <p>مسارات تعليمية مصممة لبناء المهارات الأساسية بثقة ومتعة.</p>
+  </div>
+  <div class="tabs">
+    <button class="tab-btn active" onclick="showTab('kg', this)">رياض الأطفال</button>
+    <button class="tab-btn" onclick="showTab('elem', this)">التأسيس والمتابعة</button>
+    <button class="tab-btn" onclick="showTab('work', this)">الورش المكثفة</button>
+  </div>
+  <div id="tab-content" class="grid-3"></div>
+</section>
+
+<section id="lab">
+  <div class="sec-head">
+    <h2>التدريبات والتطبيقات التفاعلية</h2>
+    <p>نماذج سريعة من تدريبات الأكاديمية مع نطق صوتي ومؤثرات تشجيعية.</p>
+  </div>
+  <div class="lab-grid">
+    <div class="card">
+      <h3>تحدي القراءة بالحركات</h3>
+      <div class="word-box" id="read-word">مَدْرَسَةٌ</div>
+      <div class="hero-actions">
+        <button class="btn btn-primary" onclick="speakWord()">🔊 استمع للكلمة</button>
+        <button class="btn btn-outline" onclick="nextWord()">كلمة أخرى</button>
+      </div>
+      <p class="feedback" id="read-note">درّب طفلك على التهجئة السليمة بالحركات.</p>
+    </div>
+
+    <div class="card">
+      <h3>تحدي الرياضيات السريع</h3>
+      <div class="word-box" id="math-q">653 + 237 = ?</div>
+      <div class="choices" id="math-choices"></div>
+      <p class="feedback" id="math-note"></p>
+    </div>
+  </div>
+
+  <div class="grid-3" style="margin-top:24px;">
+    <div class="card">
+      <h3>معلم اللغة العربية</h3>
+      <p style="color:var(--muted);">منصة تفاعلية من 12 مرحلة لتعليم القراءة والتهجئة الصوتية.</p>
+    </div>
+    <div class="card">
+      <h3>رياضيات الصف الثاني</h3>
+      <p style="color:var(--muted);">دروس وتدريبات ومنافسات تغطي الفصلين الأول والثاني.</p>
+    </div>
+    <div class="card">
+      <h3>لغتي الصف الأول</h3>
+      <p style="color:var(--muted);">اختبارات وألعاب تفاعلية لترسيخ الحروف والمهارات.</p>
+    </div>
+  </div>
+</section>
+
+<section id="activities">
+  <div class="sec-head">
+    <h2>الأنشطة والفعاليات</h2>
+    <p>تنمية الشخصية والإلقاء والعمل الجماعي خارج حدود الكتاب.</p>
+  </div>
+  <div class="tabs">
+    <button class="tab-btn active" onclick="filterActivities('all', this)">الكل</button>
+    <button class="tab-btn" onclick="filterActivities('speech', this)">الإلقاء</button>
+    <button class="tab-btn" onclick="filterActivities('skills', this)">المهارات</button>
+  </div>
+  <div class="grid-3" id="activities-list"></div>
+</section>
+
+<section id="achievements">
+  <div class="sec-head">
+    <h2>حائط الإنجازات وشهادات أولياء الأمور</h2>
+    <p>أثر ملموس يظهر في قراءة الأبناء وثقتهم بأنفسهم.</p>
+  </div>
+  <div class="stats">
+    <div class="stat"><strong>+30</strong>عامًا من الخبرة التربوية</div>
+    <div class="stat"><strong>3</strong>فصول دراسية بأقساط ميسرة</div>
+    <div class="stat"><strong>5 أيام</strong>لورش القراءة المكثفة</div>
+    <div class="stat"><strong>Oxford</strong>منهج إنجليزي متدرج</div>
+  </div>
+  <div class="grid-3">
+    <div class="card">
+      <h3>«تحسن واضح في القراءة»</h3>
+      <p style="color:var(--muted);">«خلال أسابيع قليلة تغيّر مستوى ابني في التهجئة والإقبال على الواجبات.» — ولي أمر طالب بالصف الأول</p>
+    </div>
+    <div class="card">
+      <h3>«بيئة دافئة ومنظمة»</h3>
+      <p style="color:var(--muted);">«المتابعة اليومية والتطبيقات التفاعلية جعلت الرياضيات مادة محببة.» — والدة طالبة بالتمهيدي</p>
+    </div>
+    <div class="card">
+      <h3>«ثقة في التعبير»</h3>
+      <p style="color:var(--muted);">«الأنشطة والخطابة كسرت رهبة الحديث أمام الآخرين.» — ولي أمر طالب بالروضة</p>
+    </div>
+  </div>
+</section>
+
+<section id="team">
+  <div class="sec-head">
+    <h2>الهيكل التعليمي وفريق العمل</h2>
+    <p>قيادة تربوية وكفاءات متخصصة في التأسيس.</p>
+  </div>
+  <div class="grid-3">
+    <div class="card">
+      <h3>الأستاذ أمين بن وهب العالي</h3>
+      <p style="color:var(--muted);">المؤسس والمشرف العام (بابا أمين العالي) — خبرة تربوية تتجاوز 30 عامًا.</p>
+    </div>
+    <div class="card">
+      <h3>الأستاذة أفنان حبيب آل خزعل</h3>
+      <p style="color:var(--muted);">مديرة الإشراف الأكاديمي ومتابعة الجودة التعليمية.</p>
+    </div>
+    <div class="card">
+      <h3>الأستاذ عبدالله الصفواني &amp; مس أمل</h3>
+      <p style="color:var(--muted);">الرياضيات ولغتي، واللغة الإنجليزية وفق منهج Oxford Levels.</p>
+    </div>
+  </div>
+</section>
+
+<section id="pricing">
+  <div class="sec-head">
+    <h2>الرسوم الدراسية ونظام الأقساط</h2>
+    <p>تقسيم متساوٍ على 3 فصول دراسية لتسهيل السداد على أولياء الأمور.</p>
+  </div>
+  <div class="grid-3">
+    <div class="card">
+      <h3>الرسوم الأساسية</h3>
+      <div class="price-tag">12,000 ر.س</div>
+      <p style="color:var(--muted);">4,000 ريال لكل فصل دراسي سنويًا.</p>
+    </div>
+    <div class="card price-featured">
+      <span class="pill">خصم عام متاح الآن</span>
+      <h3>مرحلة التمهيدي</h3>
+      <div class="price-tag">10,050 ر.س</div>
+      <p style="color:var(--muted);"><strong>3,350 ريال</strong> لكل فصل دراسي.</p>
+    </div>
+    <div class="card">
+      <span class="pill">خصم عام متاح الآن</span>
+      <h3>مرحلة الروضة (أولى وثانية)</h3>
+      <div class="price-tag">8,550 ر.س</div>
+      <p style="color:var(--muted);"><strong>2,850 ريال</strong> لكل فصل دراسي.</p>
+    </div>
+  </div>
+</section>
+
+<section id="register">
+  <div class="sec-head">
+    <h2>التسجيل والتواصل السريع</h2>
+    <p>أرسل بيانات طفلك لفتح محادثة واتساب أعمال مباشرة على 0565903388.</p>
+  </div>
+  <form onsubmit="sendWhatsApp(event)">
+    <input id="parent-name" type="text" placeholder="اسم ولي الأمر" required />
+    <input id="student-name" type="text" placeholder="اسم الطالب / الطالبة" required />
+    <select id="stage">
+      <option value="الروضة (أولى / ثانية)">الروضة (أولى / ثانية)</option>
+      <option value="التمهيدي">التمهيدي</option>
+      <option value="التأسيس والمتابعة (أول / ثاني ابتدائي)">التأسيس والمتابعة (أول / ثاني ابتدائي)</option>
+      <option value="ورشة مكثفة">ورشة مكثفة</option>
+    </select>
+    <input id="phone" type="tel" placeholder="رقم الجوال (مثال: 05XXXXXXXX)" required />
+    <div class="form-full">
+      <button class="btn btn-primary" style="width:100%;" type="submit">إرسال الطلب عبر واتساب أعمال</button>
+    </div>
+  </form>
+</section>
+
+<footer>
+  <img src="9776.png" alt="شعار الأكاديمية" />
+  <p><strong>أكاديمية بابا أمين العالي</strong> — حي الربوة، صفوى، المنطقة الشرقية</p>
+  <p style="font-size:0.9rem;opacity:0.85;">جوال / واتساب: 0565903388 • الدوام المسائي: الأحد إلى الخميس (4:30 عصرًا)</p>
+</footer>
+
+<script>
+  const tabData = {
+    kg: [
+      { title: 'روضة أولى وثانية', items: ['تنمية الحواس واللغة', 'ألعاب تربوية موجهة', 'بناء الألفة المدرسية'] },
+      { title: 'التمهيدي', items: ['تهيئة القراءة والكتابة', 'مفاهيم الأعداد المبكرة', 'استقلال الطفل وثقته'] },
+      { title: 'البيئة الصفية', items: ['متابعة فردية دقيقة', 'تواصل مستمر مع الأسرة', 'أنشطة حركية وفنية'] }
+    ],
+    elem: [
+      { title: 'لغتي والرياضيات', items: ['متابعة يومية للصفين الأول والثاني', 'ترسيخ المهارات الأساسية', 'استعداد للاختبارات'] },
+      { title: 'اللغة الإنجليزية', items: ['منهج Oxford Levels', 'نطق واستماع تفاعلي', 'مفردات متدرجة'] },
+      { title: 'المواعيد', items: ['من الأحد إلى الخميس', 'ابتداءً من 4:30 عصرًا', 'مجموعات متابعة مركزة'] }
+    ],
+    work: [
+      { title: 'ورشة القراءة في 5 أيام', items: ['معالجة بطء القراءة', 'تدريب عملي مكثف', 'خطة منزلية مرافقة'] },
+      { title: 'جدول الضرب والقسمة', items: ['فهم المفهوم قبل الحفظ', 'تحديات سرعة ودقة', 'تقييم ختامي'] },
+      { title: 'الاستعداد للاختبارات', items: ['مراجعة شاملة للنماذج', 'تدريب على حل المسائل', 'رفع الجاهزية'] }
+    ]
+  };
+
+  function showTab(key, btn) {
+    document.querySelectorAll('#programs .tab-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const wrap = document.getElementById('tab-content');
+    wrap.innerHTML = tabData[key].map(c => `
+      <div class="card">
+        <h3>${c.title}</h3>
+        <ul>${c.items.map(i => `<li>${i}</li>`).join('')}</ul>
+      </div>
+    `).join('');
+  }
+  showTab('kg', document.querySelector('#programs .tab-btn'));
+
+  const words = ['مَدْرَسَةٌ', 'كِتَابٌ', 'قَلَمٌ', 'نَجَاحٌ', 'بُسْتَانٌ'];
+  let wIdx = 0;
+  function speakWord() {
+    if (!('speechSynthesis' in window)) return;
+    const u = new SpeechSynthesisUtterance(words[wIdx]);
+    u.lang = 'ar-SA';
+    speechSynthesis.speak(u);
+  }
+  function nextWord() {
+    wIdx = (wIdx + 1) % words.length;
+    document.getElementById('read-word').textContent = words[wIdx];
+  }
+
+  const mathQs = [
+    { q: '653 + 237 = ?', opts: ['890', '880', '910'], ans: '890' },
+    { q: '7 × 8 = ?', opts: ['54', '56', '64'], ans: '56' },
+    { q: '905 بالحروف؟', opts: ['تسع مئة وخمسة', 'تسعون وخمسة', 'تسع مئة وخمسون'], ans: 'تسع مئة وخمسة' }
+  ];
+  let mIdx = 0;
+  function playTone(ok) {
+    try {
+      const ctx = new (window.AudioContext || window.webkitAudioContext)();
+      const osc = ctx.createOscillator();
+      osc.frequency.value = ok ? 660 : 240;
+      osc.connect(ctx.destination);
+      osc.start();
+      osc.stop(ctx.currentTime + 0.18);
+    } catch (_) {}
+  }
+  function renderMath() {
+    const item = mathQs[mIdx];
+    document.getElementById('math-q').textContent = item.q;
+    const choices = document.getElementById('math-choices');
+    choices.innerHTML = '';
+    item.opts.forEach(o => {
+      const b = document.createElement('button');
+      b.className = 'choice';
+      b.textContent = o;
+      b.onclick = () => {
+        const ok = o === item.ans;
+        playTone(ok);
+        document.getElementById('math-note').textContent = ok ? 'أحسنت! إجابة صحيحة 🌟' : 'حاول مرة أخرى 💪';
+        if (ok) {
+          mIdx = (mIdx + 1) % mathQs.length;
+          setTimeout(() => { renderMath(); document.getElementById('math-note').textContent = ''; }, 900);
+        }
+      };
+      choices.appendChild(b);
+    });
+  }
+  renderMath();
+
+  const activities = [
+    { cat: 'speech', title: 'ورشة المتحدث الواثق', desc: 'تدريب الأطفال على الإلقاء الواضح والوقفة بثقة.' },
+    { cat: 'skills', title: 'الأناشيد التعليمية', desc: 'ترسيخ الحروف والقيم بألحان تربوية محببة.' },
+    { cat: 'skills', title: 'المسابقات الثقافية', desc: 'تحديات معرفية تعزز روح التعاون والذكاء.' }
+  ];
+  function filterActivities(cat, btn) {
+    document.querySelectorAll('#activities .tab-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const list = cat === 'all' ? activities : activities.filter(a => a.cat === cat);
+    document.getElementById('activities-list').innerHTML = list.map(a => `
+      <div class="card"><h3>${a.title}</h3><p style="color:var(--muted);">${a.desc}</p></div>
+    `).join('');
+  }
+  filterActivities('all', document.querySelector('#activities .tab-btn'));
+
+  function sendWhatsApp(e) {
+    e.preventDefault();
+    const parent = document.getElementById('parent-name').value.trim();
+    const student = document.getElementById('student-name').value.trim();
+    const stage = document.getElementById('stage').value;
+    const phone = document.getElementById('phone').value.trim();
+    const text = encodeURIComponent(
+      `السلام عليكم، أرغب في تسجيل طفلي في أكاديمية بابا أمين العالي:\n` +
+      `• ولي الأمر: ${parent}\n• الطالب: ${student}\n• المرحلة: ${stage}\n• الجوال: ${phone}`
+    );
+    window.open(`https://wa.me/966565903388?text=${text}`, '_blank');
+  }
+</script>
+</body>
+</html>
